@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Patreon Verification &mdash; Beyond Evolution</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>.accent-success{color:#7fd49b}.accent-fail{color:#ef8a80}.accent-warn{color:#e9b872}.accent-neutral{color:var(--accent)}</style>
+</head>
+<body class="center-page">
+  <div class="panel">
+    <h1 id="title"></h1>
+    <p id="message"></p>
+    <div class="hint">You can close this tab and return to Beyond Evolution.</div>
+  </div>
+  <script>
+    var CONTENT = {
+      success: {
+accent: 'accent-success',
+        title: 'Authentication Complete',
+        message: "You've successfully verified with Patreon."
+      },
+      not_member: {
+accent: 'accent-warn',
+        title: 'Not a Patreon member?',
+        message: 'You don&rsquo;t currently appear to be a member of <a href="https://www.patreon.com/faustto" target="_blank" rel="noopener">the campaign</a>, so you won&rsquo;t receive extra rewards.'
+      },
+      used: {
+accent: 'accent-neutral',
+        title: 'Account Already Linked',
+        message: 'That Patreon account is already linked to another in-game account.'
+      },
+      cancelled: {
+accent: 'accent-fail',
+        title: 'Authentication Cancelled',
+        message: "You couldn't be verified by Patreon."
+      }
+    };
+
+    var params = new URLSearchParams(window.location.search);
+    var status = params.get('status');
+    var data = CONTENT[status] || CONTENT.cancelled;
+
+        var titleEl = document.getElementById('title');
+    titleEl.textContent = data.title;
+    titleEl.className = data.accent;
+    document.getElementById('message').innerHTML = data.message;
+  </script>
+</body>
+</html>
