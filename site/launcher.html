@@ -25,17 +25,19 @@
 <section class="hero launcher-hero">
 <div class="launcher-split">
 <div class="launcher-copy">
-<div class="game-meta"><span class="tag accent">Latest release</span></div>
+<div class="game-meta"><span class="tag accent released">Released</span><span class="tag">Windows · Linux · macOS</span></div>
 <h1>Faustto Launcher</h1>
 <p>One app to install, update and launch the games. Patrons sign in with Patreon to get the builds their tier includes.</p>
 <div class="actions dl">
-<a class="btn" id="dl-btn" href="downloads/FausttoLauncherWindows.zip" download>Download for Windows</a>
-<label class="dl-pick"><span class="muted">Platform</span>
-<select id="dl-os" aria-label="Choose platform">
+<div class="dl-group">
+<a class="btn" id="dl-btn" href="downloads/FausttoLauncherWindows.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span id="dl-label">Download for Windows</span></a>
+<div class="dl-select"><select id="dl-os" aria-label="Choose platform">
 <option value="windows">Windows</option>
 <option value="linux">Linux</option>
 <option value="mac">macOS</option>
-</select></label>
+</select></div>
+</div>
+<p class="dl-note" id="dl-note"></p>
 </div>
 </div>
 <div class="mock" aria-hidden="true">
@@ -70,9 +72,14 @@
 </section>
 
 <section class="section">
-<h2 style="margin-bottom:16px">Availability</h2>
-<div class="panel">
-<p style="margin:0" class="muted">Pick your platform and press Download; the file starts downloading right away. Also on <a href="https://faustto.itch.io/" target="_blank" rel="noopener">itch.io</a>. Follow on <a href="https://discord.gg/Cx9SDwHNtM" target="_blank" rel="noopener">Discord</a> or <a href="https://www.patreon.com/faustto" target="_blank" rel="noopener">Patreon</a> for updates.</p>
+<h2 style="margin-bottom:16px">Getting started</h2>
+<ol class="steps">
+<li><b>Download</b>Pick your platform and press the button.</li>
+<li><b>Extract</b>Unzip the file anywhere you like.</li>
+<li><b>Run</b>Open the launcher and sign in with Patreon if you are a patron.</li>
+</ol>
+<div class="panel" style="margin-top:12px">
+<p style="margin:0" class="muted">If Windows or macOS warns about an unknown developer, choose <b>More info &rarr; Run anyway</b> (Windows) or right-click the app and choose <b>Open</b> (macOS). Also on <a href="https://faustto.itch.io/" target="_blank" rel="noopener">itch.io</a>. Updates on <a href="https://discord.gg/Cx9SDwHNtM" target="_blank" rel="noopener">Discord</a> and <a href="https://www.patreon.com/faustto" target="_blank" rel="noopener">Patreon</a>.</p>
 </div>
 </section>
 </div></main>
@@ -90,13 +97,18 @@
 <script src="site.js"></script>
 <script>
 (function () {
-  var base = 'downloads/';
-  var files = { windows: ['FausttoLauncherWindows.zip', 'Windows'], linux: ['FausttoLauncherLinux.zip', 'Linux'], mac: ['FausttoLauncherMac.zip', 'macOS'] };
+  var files = {
+    windows: ['FausttoLauncherWindows.zip', 'Windows', '37 MB'],
+    linux: ['FausttoLauncherLinux.zip', 'Linux', '39 MB'],
+    mac: ['FausttoLauncherMac.zip', 'macOS', '65 MB']
+  };
   var btn = document.getElementById('dl-btn'), sel = document.getElementById('dl-os');
+  var label = document.getElementById('dl-label'), note = document.getElementById('dl-note');
   function apply() {
     var f = files[sel.value];
-    btn.href = base + f[0];
-    btn.textContent = 'Download for ' + f[1];
+    btn.href = 'downloads/' + f[0];
+    label.textContent = 'Download for ' + f[1];
+    note.innerHTML = '<b>' + f[1] + '</b> &middot; .zip &middot; ' + f[2];
   }
   var ua = (navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || '') + ' ' + navigator.userAgent;
   sel.value = /android|iphone|ipad/i.test(ua) ? 'windows' : /mac/i.test(ua) ? 'mac' : /linux|x11/i.test(ua) ? 'linux' : 'windows';
