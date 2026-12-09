@@ -25,11 +25,17 @@
 <section class="hero launcher-hero">
 <div class="launcher-split">
 <div class="launcher-copy">
-<div class="game-meta"><span class="tag accent">Coming soon</span></div>
+<div class="game-meta"><span class="tag accent">Latest release</span></div>
 <h1>Faustto Launcher</h1>
 <p>One app to install, update and launch the games. Patrons sign in with Patreon to get the builds their tier includes.</p>
-<div class="actions">
-<span class="btn" aria-disabled="true">Download soon</span>
+<div class="actions dl">
+<a class="btn" id="dl-btn" href="downloads/FausttoLauncherWindows.zip" download>Download for Windows</a>
+<label class="dl-pick"><span class="muted">Platform</span>
+<select id="dl-os" aria-label="Choose platform">
+<option value="windows">Windows</option>
+<option value="linux">Linux</option>
+<option value="mac">macOS</option>
+</select></label>
 </div>
 </div>
 <div class="mock" aria-hidden="true">
@@ -66,7 +72,7 @@
 <section class="section">
 <h2 style="margin-bottom:16px">Availability</h2>
 <div class="panel">
-<p style="margin:0" class="muted">The launcher is not released yet. When it is, it will be downloadable from this site and from <a href="https://faustto.itch.io/" target="_blank" rel="noopener">itch.io</a>. Follow on <a href="https://discord.gg/Cx9SDwHNtM" target="_blank" rel="noopener">Discord</a> or <a href="https://www.patreon.com/faustto" target="_blank" rel="noopener">Patreon</a> for the announcement.</p>
+<p style="margin:0" class="muted">Pick your platform and press Download; the file starts downloading right away. Also on <a href="https://faustto.itch.io/" target="_blank" rel="noopener">itch.io</a>. Follow on <a href="https://discord.gg/Cx9SDwHNtM" target="_blank" rel="noopener">Discord</a> or <a href="https://www.patreon.com/faustto" target="_blank" rel="noopener">Patreon</a> for updates.</p>
 </div>
 </section>
 </div></main>
@@ -82,5 +88,21 @@
 </div>
 </div></footer>
 <script src="site.js"></script>
+<script>
+(function () {
+  var base = 'downloads/';
+  var files = { windows: ['FausttoLauncherWindows.zip', 'Windows'], linux: ['FausttoLauncherLinux.zip', 'Linux'], mac: ['FausttoLauncherMac.zip', 'macOS'] };
+  var btn = document.getElementById('dl-btn'), sel = document.getElementById('dl-os');
+  function apply() {
+    var f = files[sel.value];
+    btn.href = base + f[0];
+    btn.textContent = 'Download for ' + f[1];
+  }
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || '') + ' ' + navigator.userAgent;
+  sel.value = /android|iphone|ipad/i.test(ua) ? 'windows' : /mac/i.test(ua) ? 'mac' : /linux|x11/i.test(ua) ? 'linux' : 'windows';
+  sel.addEventListener('change', apply);
+  apply();
+})();
+</script>
 </body>
 </html>

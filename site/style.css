@@ -609,3 +609,7 @@ body { overflow-x: clip; }
 .site-footer .links a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius); transition: color 0.25s, transform 0.25s var(--ease); }
 .site-footer .links a:hover { color: var(--accent); transform: translateY(-2px); text-decoration: none; }
 .site-footer .links svg { width: 18px; height: 18px; }
+
+.actions.dl { align-items: center; gap: 12px; }
+.dl-pick { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.dl-pick select { background: var(--surface, transparent); color: inherit; border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; font: inherit; }
